@@ -161,8 +161,8 @@ const Videos = () => {
   return (
     <div className="container mx-auto px-4 py-8">
       <SEO
-        title="Latest Videos"
-        description="Watch the latest news videos, breaking news coverage, interviews and exclusive video stories on Mibnews."
+        title="News Videos - Latest Video News & Explainers"
+        description="Watch the latest news videos, explainers, interviews and ground reports from India and the world on Mibnews."
         url="/videos"
         keywords={['news videos', 'latest videos', 'video news', 'watch news online', 'mibnews']}
       />

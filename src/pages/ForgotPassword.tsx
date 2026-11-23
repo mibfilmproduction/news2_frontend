@@ -68,7 +68,7 @@ const ForgotPassword = () => {
       <SEO title="Forgot Password" noIndex />
       <div className="mb-8 text-center">
         <Link to="/" className="inline-flex items-center justify-center mb-6">
-          <span className="font-bold text-2xl">Zenith<span className="text-primary">News</span></span>
+          <span className="font-bold text-2xl">Mib<span className="text-primary">news</span></span>
         </Link>
         <h1 className="text-3xl font-bold mb-1">Forgot Password</h1>
         <p className="text-gray-600">Enter your email to receive a password reset link</p>

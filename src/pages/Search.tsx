@@ -259,7 +259,7 @@ const Search = () => {
   }, []);
 
   const getImageUrl = (imagePath: string) => {
-    if (!imagePath) return '/placeholder-image.jpg';
+    if (!imagePath) return '/placeholder.svg';
     if (imagePath.startsWith('http')) return imagePath;
     const base = (import.meta.env.VITE_MEDIA_URL as string) || ((import.meta.env.VITE_API_URL as string || '').replace(/\/api\/?$/, '') + '/uploads');
     const clean = String(imagePath).replace(/^\/+/, '');

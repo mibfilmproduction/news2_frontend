@@ -12,8 +12,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import SEO from "@/components/SEO";
 import { api } from "@/lib/api-client";
 import MediaImageField from "@/components/admin/MediaImageField";
+import SeoSettingsPanel from "@/components/admin/SeoSettingsPanel";
+import { DEFAULT_SEO_SETTINGS, type SeoSettings } from "@/lib/seo-defaults";
 
-interface SettingsState {
+interface SettingsState extends SeoSettings {
   siteTitle: string;
   siteTagline: string;
   adminEmail: string;
@@ -30,6 +32,7 @@ interface SettingsState {
 }
 
 const DEFAULT_SETTINGS: SettingsState = {
+  ...DEFAULT_SEO_SETTINGS,
   siteTitle: "Mibnews",
   siteTagline: "The Pinnacle of News Coverage",
   adminEmail: "admin@mibnews.in",
@@ -65,6 +68,7 @@ const Settings = () => {
             ...response.data.content,
             ...response.data.user,
             ...response.data.performance,
+            ...response.data.seo,
           });
           setLoaded(true);
         }
@@ -117,6 +121,13 @@ const Settings = () => {
     } finally {
       setSaving(false);
     }
+  };
+
+  const handleSaveSeoSettings = () => {
+    const seoSettings = Object.fromEntries(
+      (Object.keys(DEFAULT_SEO_SETTINGS) as Array<keyof SeoSettings>).map((key) => [key, settings[key]])
+    ) as Partial<SettingsState>;
+    saveGroup('seo', seoSettings);
   };
 
   const handleSaveGeneralSettings = () => {
@@ -173,6 +184,7 @@ const Settings = () => {
           <TabsTrigger value="content">Content</TabsTrigger>
           <TabsTrigger value="users">Users & Comments</TabsTrigger>
           <TabsTrigger value="performance">Performance</TabsTrigger>
+          <TabsTrigger value="seo">SEO</TabsTrigger>
         </TabsList>
         
         <TabsContent value="general">
@@ -356,6 +368,16 @@ const Settings = () => {
               <Button onClick={handleSavePerformanceSettings} disabled={saving || !loaded}>{saving ? "Saving…" : "Save Changes"}</Button>
             </CardFooter>
           </Card>
+        </TabsContent>
+
+        <TabsContent value="seo">
+          <SeoSettingsPanel
+            value={settings}
+            onChange={updateField}
+            onSave={handleSaveSeoSettings}
+            saving={saving}
+            loaded={loaded}
+          />
         </TabsContent>
       </Tabs>
       )}

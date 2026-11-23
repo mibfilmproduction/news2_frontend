@@ -500,8 +500,8 @@ const ShortPostsPage = () => {
   return (
     <div className="container mx-auto px-4 py-8">
       <SEO
-        title="Short Posts"
-        description="Browse our collection of short posts on various topics. Quick updates and micro-content from our community."
+        title="Short News - Quick Updates in 60 Words"
+        description="Short news posts - quick news updates and highlights you can read in under a minute."
         url="/short-posts"
         keywords={['short posts', 'quick news', 'micro content', 'mibnews']}
       />

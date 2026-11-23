@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { format } from 'date-fns';
 import DOMPurify from 'dompurify';
 import { Card } from '@/components/ui/card';
@@ -39,10 +39,12 @@ interface Article {
   category: { _id: string; name: string; slug: string; } | string;
   createdAt: string;
   updatedAt: string;
+  publishedAt?: string | null;
 }
 
 const ArticleDetail = () => {
   const { slug } = useParams<{ slug: string }>();
+  const navigate = useNavigate();
   const [article, setArticle] = useState<Article | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -97,7 +99,10 @@ const ArticleDetail = () => {
         if (articleData) {
           // Type guard to ensure we have a valid Article object
           const validArticle = articleData as Article;
-          console.log('Successfully fetched article:', validArticle._id);
+          // Opened through an old slug (or the id): move to the canonical URL
+          if (validArticle.slug && validArticle.slug !== slug.toLowerCase()) {
+            navigate(`/article/${encodeURIComponent(validArticle.slug)}`, { replace: true });
+          }
           setArticle(validArticle);
           
           // Increment the view count for this article
@@ -164,7 +169,7 @@ const ArticleDetail = () => {
     };
 
     fetchArticle();
-  }, [slug, toast]);
+  }, [slug, toast, navigate]);
   
   // Add a useEffect to log the slug for debugging purposes
   useEffect(() => {
@@ -351,7 +356,7 @@ const ArticleDetail = () => {
   const categoryInfo = getCategoryInfo(article.category);
   const authorName = getAuthorName(article.author);
   const articleImage = article.ogImage || getImageUrl(article.image);
-  const articleUrl = article.canonicalUrl || `${import.meta.env.VITE_SITE_URL || window.location.origin}/article/${article.slug}`;
+  const articleUrl = article.canonicalUrl || `/article/${encodeURIComponent(article.slug)}`;
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -362,7 +367,7 @@ const ArticleDetail = () => {
         image={articleImage}
         url={articleUrl}
         type="article"
-        publishedAt={article.createdAt}
+        publishedAt={article.publishedAt || article.createdAt}
         updatedAt={article.updatedAt}
         author={authorName}
         category={categoryInfo.name}

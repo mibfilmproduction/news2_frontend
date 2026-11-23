@@ -24,7 +24,7 @@ export function optimizeImageUrl(url: string, width = 800): string {
  * @param fallbackImage Optional fallback image if the provided path is empty
  * @returns The complete URL to display the image
  */
-export function getImageUrl(imagePath: string | undefined | null, fallbackImage: string = '/placeholder-image.jpg'): string {
+export function getImageUrl(imagePath: string | undefined | null, fallbackImage: string = '/placeholder.svg'): string {
   if (!imagePath) return fallbackImage;
 
   const value = imagePath.trim();

@@ -114,9 +114,9 @@ const Career: React.FC = () => {
   return (
     <div className="container mx-auto py-8 px-4">
       <SEO
-        title="Careers"
+        title="Careers at Mibnews - Journalism & Media Jobs"
         description="Join our team at Mibnews - View our current job openings and career opportunities in journalism, media and technology."
-        url="/careers"
+        url="/career"
         keywords={['careers mibnews', 'jobs in news', 'journalism jobs', 'media jobs', 'mibnews']}
       />
 

@@ -59,8 +59,8 @@ const World = () => {
   return (
     <div className="container mx-auto px-4 py-8">
       <SEO
-        title="World News"
-        description="International news and global affairs - latest updates from around the world on politics, economy, technology and more on Mibnews."
+        title="World News - International Headlines & Global Affairs"
+        description="World news and international headlines - global politics, conflicts, economy, science and diplomacy. दुनिया की बड़ी खबरें।"
         url="/world"
         keywords={['world news', 'international news', 'global affairs', 'foreign news', 'mibnews']}
       />

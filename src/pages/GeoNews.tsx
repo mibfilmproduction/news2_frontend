@@ -31,6 +31,8 @@ const GeoNews: React.FC<{ mode: 'city' | 'state' }> = ({ mode }) => {
   const { language } = useLanguage();
   const hindi = language === 'hindi';
   const name = decodeURIComponent(params.cityName || params.stateName || '');
+  // Same wording as the server-rendered tags (news2_backend/services/seoService.js#geoPage)
+  const seoName = name.replace(/-/g, ' ').replace(/(^|\s)(\p{L})/gu, (_m, sp: string, c: string) => sp + c.toUpperCase());
 
   const [articles, setArticles] = useState<Article[]>([]);
   const [loading, setLoading] = useState(true);
@@ -98,8 +100,8 @@ const GeoNews: React.FC<{ mode: 'city' | 'state' }> = ({ mode }) => {
   return (
     <div className="container mx-auto px-4 py-8">
       <SEO
-        title={title}
-        description={hindi ? `${name} से जुड़ी ताज़ा खबरें` : `Latest news from ${name}`}
+        title={`${seoName} News Today - Latest ${seoName} Hindi News`}
+        description={`${seoName} की ताज़ा खबरें - Latest news, breaking updates and local stories from ${seoName} on Mibnews.`}
         url={mode === 'city' ? `/city/${encodeURIComponent(name)}` : `/state/${encodeURIComponent(name)}`}
         keywords={[name, 'local news', 'city news', 'mibnews']}
       />

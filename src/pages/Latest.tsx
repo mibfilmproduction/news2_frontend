@@ -76,8 +76,8 @@ const Latest = () => {
   return (
     <div className="container mx-auto px-4 py-8">
       <SEO
-        title="Latest News"
-        description="Get the latest news updates from India and around the world. Breaking news, top stories and live updates on Mibnews."
+        title="Latest News Today - Live Updates & Top Headlines"
+        description="Latest news today from India and the world - live updates, top headlines and trending stories, updated every minute on Mibnews. आज की ताज़ा खबरें।"
         url="/latest"
         keywords={['latest news', 'breaking news', 'india news', 'top stories', 'mibnews']}
       />

@@ -59,8 +59,8 @@ const Entertainment = () => {
   return (
     <div className="container mx-auto px-4 py-8">
       <SEO
-        title="Entertainment News"
-        description="Entertainment news, Bollywood updates, movie reviews, celebrity gossip and showbiz stories on Mibnews."
+        title="Entertainment News - Bollywood, Movies, TV & Celebrity"
+        description="Bollywood and entertainment news - movie reviews, box office, OTT, TV and celebrity updates. मनोरंजन की ताज़ा खबरें।"
         url="/entertainment"
         keywords={['entertainment news', 'bollywood news', 'movie updates', 'celebrity news', 'mibnews']}
       />

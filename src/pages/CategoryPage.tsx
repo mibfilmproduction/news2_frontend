@@ -221,12 +221,12 @@ const CategoryPage = () => {
   return (
     <div className="container mx-auto px-4 py-8">
       <SEO
-        title={`${category.name} News | Latest Articles and Updates | Mibnews`}
+        title={`${category.name} News - Latest ${category.name} Updates`}
         description={generateDescription()}
         keywords={generateKeywords()}
         type="website"
         image={articles.length > 0 ? getImageUrl(articles[0].image) : '/mibnews-logo.png'}
-        url={`${window.location.origin}/category/${category.slug}`}
+        url={`/category/${category.slug}`}
         breadcrumbs={generateBreadcrumbs()}
       />
       <div className="text-center mb-8">

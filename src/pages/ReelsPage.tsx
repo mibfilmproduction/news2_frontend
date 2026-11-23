@@ -403,8 +403,8 @@ const ReelsPage = () => {
   return (
     <div className="container mx-auto px-4 py-8">
       <SEO
-        title="Video Reels"
-        description="Watch our latest video reels on various topics. Short video content and news reels from our contributors."
+        title="News Reels - Short News Videos"
+        description="Short news reels - quick video updates on trending stories, entertainment and sports."
         url="/reels"
         keywords={['video reels', 'short videos', 'news reels', 'mibnews']}
         image={reels[0]?.thumbnail ? getImageUrl(reels[0].thumbnail) : undefined}

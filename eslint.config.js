@@ -29,6 +29,9 @@ export default tseslint.config(
       "@typescript-eslint/no-require-imports": "off",
       "prefer-rest-params": "off",
       "no-useless-escape": "off",
+      // `try { localStorage... } catch {}` guards are intentional (private mode,
+      // quota errors); other empty blocks are still reported.
+      "no-empty": ["error", { allowEmptyCatch: true }],
     },
   }
 );

@@ -78,8 +78,8 @@ const Breaking = () => {
   return (
     <div className="container mx-auto px-4 py-8">
       <SEO
-        title="Breaking News"
-        description="Live breaking news and top headlines - stay updated with the latest breaking news alerts from India and around the world on Mibnews."
+        title="Breaking News - Live Breaking News Alerts Today"
+        description="Breaking news alerts and live updates on the biggest stories developing right now in India and around the world. ब्रेकिंग न्यूज़ हिंदी में।"
         url="/breaking"
         keywords={['breaking news', 'live news', 'headlines', 'breaking news today', 'mibnews']}
       />

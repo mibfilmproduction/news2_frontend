@@ -297,7 +297,7 @@ const HomePage = () => {
       {/* SEO Optimization */}
 
       <SEO
-        title="Breaking News, Latest News, Trending Stories | Mibnews"
+        title="Mibnews - Latest Hindi & English News, Breaking News Today"
         description={generateDescription()}
         keywords={generateKeywords()}
         type="website"

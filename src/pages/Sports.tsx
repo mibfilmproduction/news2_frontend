@@ -58,6 +58,9 @@ const Sports = () => {
   const [activeSport, setActiveSport] = useState<string | null>(null);
   const navigate = useNavigate();
   const { sportSlug } = useParams<{ sportSlug: string }>();
+  const sportTitle = sportSlug
+    ? decodeURIComponent(sportSlug).replace(/-/g, ' ').replace(/(^|\s)(\p{L})/gu, (_m, space: string, c: string) => space + c.toUpperCase())
+    : '';
   
   useEffect(() => {
     const fetchData = async () => {
@@ -329,10 +332,15 @@ const Sports = () => {
   return (
     <div className="container mx-auto py-6 px-4">
       <SEO
-        title="Sports"
-        description="Get the latest sports news, live scores, and match updates on cricket, football, kabaddi and more on Mibnews."
-        url="/sports"
-        keywords={['sports news', 'cricket news', 'live scores', 'football', 'kabaddi', 'mibnews']}
+        title={sportTitle ? `${sportTitle} Live Score, Schedule & Latest News` : 'Sports News - Cricket Live Score, Football & More'}
+        description={sportTitle
+          ? `${sportTitle} live score, schedule, results and latest ${sportTitle} news on Mibnews.`
+          : 'Get the latest sports news, live scores, and match updates on cricket, football, kabaddi and more on Mibnews.'}
+        url={sportSlug ? `/sports/${sportSlug}` : '/sports'}
+        keywords={sportTitle
+          ? [`${sportTitle} live score`, `${sportTitle} news`, `${sportTitle} schedule`, 'mibnews']
+          : ['sports news', 'cricket news', 'live scores', 'football', 'kabaddi', 'mibnews']}
+        breadcrumbs={sportSlug ? [{ name: 'Sports', url: '/sports' }, { name: sportTitle, url: `/sports/${sportSlug}` }] : [{ name: 'Sports', url: '/sports' }]}
       />
       
       <h1 className="text-3xl font-bold mb-6">Sports Central</h1>

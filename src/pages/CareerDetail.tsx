@@ -250,7 +250,7 @@ const CareerDetail: React.FC = () => {
       <div className="container mx-auto py-16 px-4">
         <SEO
           title="Careers"
-          description="Job opportunities at mibDaily News - Join our team."
+          description="Job opportunities at Mibnews - Join our team."
           url="/career"
           noIndex
         />
@@ -275,11 +275,11 @@ const CareerDetail: React.FC = () => {
   return (
     <div className="container mx-auto py-8 px-4">
       <SEO
-        title={`${job.title} - Careers`}
-        description={`Apply for ${job.title} position at Mibnews - ${job.location}`}
+        title={`${job.title} Job - ${job.location}`}
+        description={`Apply for the ${job.title} (${job.type}) role in ${job.department || 'our newsroom'} at Mibnews, ${job.location}.`}
         url={`/career/${job.slug || job._id}`}
         keywords={[job.title, `${job.title} job`, 'mibnews careers', 'news jobs', job.department || '']}
-        type="article"
+        breadcrumbs={[{ name: 'Careers', url: '/career' }, { name: job.title, url: `/career/${job.slug || job._id}` }]}
       />
 
       <div className="max-w-4xl mx-auto">

@@ -140,8 +140,8 @@ const LiveTvPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Live TV"
-        description="Watch live TV channels online for free - live news channels, entertainment and sports streaming on Mibnews."
+        title="Live TV - Watch Live News Channels Online"
+        description="Watch live news TV online - Hindi and English news channels streaming live, 24x7 on Mibnews."
         url="/live-tv"
         keywords={['live tv', 'live news channel', 'watch live tv online', 'live streaming', 'mibnews']}
       />

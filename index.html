@@ -3,10 +3,6 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Latest India News, International Headlines and Live Updates | Mibnews</title>
-    <meta name="description" content="Get all the live updates, sports scores, news, entertainment, and business from around India and the world at Mibnews." />
-    <meta name="keywords" content="mibnews, latest news in india, breaking news today, news in hindi, live news, top headlines" />
-    <meta name="author" content="Mibnews" />
     <meta name="google-site-verification" content="n1CLKfxCfTrvK_GeCtWb-3Lx9GXN96Jv_B_aZx3P2k4" />
 
     <!-- PWA Meta Tags -->
@@ -18,25 +14,32 @@
     <link rel="manifest" href="/manifest.json" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="icon" href="/mib-favicon.png" type="image/png" />
-    
-    <!-- Open Graph Tags -->
-    <meta property="og:title" content="Mibnews - Latest Hindi & English News" />
-    <meta property="og:description" content="Delivering the latest breaking news and top stories across politics, entertainment, sports, business from India and around the world in Hindi and English." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://www.mibnews.in/mibnews-logo.png" />
-    <meta property="og:url" content="https://www.mibnews.in/" />
-    <meta property="og:site_name" content="Mibnews" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="hi_IN" />
+    <link rel="alternate" type="application/rss+xml" title="Mibnews RSS" href="/rss.xml" />
 
-    <!-- Twitter Tags -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@mibnews" />
-    <meta name="twitter:title" content="Mibnews - Latest Hindi & English News" />
-    <meta name="twitter:description" content="Delivering the latest breaking news and top stories across politics, entertainment, sports, business from India and around the world." />
-    <meta name="twitter:image" content="https://www.mibnews.in/mibnews-logo.png" />
-
-    <link rel="canonical" href="https://www.mibnews.in/" />
+    <!--
+      Per-page SEO. In production the backend renderer replaces everything
+      between these markers with tags generated for the requested URL
+      (news2_backend/services/seoRenderer.js). data-rh lets react-helmet-async
+      take these tags over on the client instead of duplicating them.
+    -->
+    <!-- SEO:START -->
+    <title data-rh="true">Mibnews - Latest Hindi &amp; English News, Breaking News Today</title>
+    <meta name="description" content="Mibnews brings you breaking news, latest headlines and live updates from India and the world in Hindi and English - politics, sports, entertainment, business and more." data-rh="true" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" data-rh="true" />
+    <link rel="canonical" href="https://www.mibnews.in/" data-rh="true" />
+    <meta property="og:site_name" content="Mibnews" data-rh="true" />
+    <meta property="og:type" content="website" data-rh="true" />
+    <meta property="og:title" content="Mibnews - Latest Hindi &amp; English News, Breaking News Today" data-rh="true" />
+    <meta property="og:description" content="Breaking news, latest headlines and live updates from India and the world in Hindi and English." data-rh="true" />
+    <meta property="og:url" content="https://www.mibnews.in/" data-rh="true" />
+    <meta property="og:image" content="https://www.mibnews.in/mibnews-logo.png" data-rh="true" />
+    <meta property="og:locale" content="en_IN" data-rh="true" />
+    <meta name="twitter:card" content="summary_large_image" data-rh="true" />
+    <meta name="twitter:site" content="@mibnews" data-rh="true" />
+    <meta name="twitter:title" content="Mibnews - Latest Hindi &amp; English News, Breaking News Today" data-rh="true" />
+    <meta name="twitter:description" content="Breaking news, latest headlines and live updates from India and the world in Hindi and English." data-rh="true" />
+    <meta name="twitter:image" content="https://www.mibnews.in/mibnews-logo.png" data-rh="true" />
+    <!-- SEO:END -->
 
     <!-- Performance: early connections (LCP request discovery) -->
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />

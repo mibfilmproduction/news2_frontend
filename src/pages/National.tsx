@@ -87,8 +87,8 @@ const National = () => {
   return (
     <div className="container mx-auto px-4 py-8">
       <SEO
-        title="National News"
-        description="National news from India - latest updates on politics, government, economy and states across the country on Mibnews."
+        title="National News - India News, Politics & Government"
+        description="India national news - politics, government, parliament, economy and stories from every state. देश की ताज़ा खबरें।"
         url="/national"
         keywords={['national news', 'india news', 'desh ki khabar', 'politics india', 'mibnews']}
       />
