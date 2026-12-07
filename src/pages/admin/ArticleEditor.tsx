@@ -459,7 +459,8 @@ export function ArticleEditor() {
         // Push-notification switch now actually creates an in-app notification
         // (bell dropdown + /notifications page). Backend also auto-creates one
         // for breaking/published articles, so this is best-effort only.
-        if (sendPush && (status === 'published' || values.isBreaking)) {
+        // New published articles are already announced by the backend; only edits need an explicit push
+        if (sendPush && articleId && status === 'published') {
           try {
             await api.post('/notifications', {
               title: values.isBreaking ? 'Breaking News' : 'New Article',

@@ -66,6 +66,16 @@ const Profile = () => {
         return;
       }
 
+      if (formData.newPassword.length < 6) {
+        toast({
+          title: "Error",
+          description: "New password must be at least 6 characters",
+          variant: "destructive",
+        });
+        setIsLoading(false);
+        return;
+      }
+
       // Validate that new passwords match
       if (formData.newPassword !== formData.confirmNewPassword) {
         toast({

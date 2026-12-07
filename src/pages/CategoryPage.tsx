@@ -213,7 +213,6 @@ const CategoryPage = () => {
     
     return [
       { name: 'Home', url: '/' },
-      { name: 'Categories', url: '/categories' },
       { name: category.name, url: `/category/${category.slug}` }
     ];
   };

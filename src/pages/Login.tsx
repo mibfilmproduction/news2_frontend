@@ -4,6 +4,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import LoginForm from "@/components/auth/LoginForm";
 import { useAuth } from "@/hooks/useAuth";
 import SEO from "@/components/SEO";
+import { getSafeRedirect } from "@/utils/authGuard";
 
 interface LocationState {
   from?: {
@@ -16,7 +17,7 @@ const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const state = location.state as LocationState;
-  const from = state?.from?.pathname || "/";
+  const from = getSafeRedirect(location.search, state) || "/";
 
   // If user is already authenticated, redirect them
   useEffect(() => {

@@ -26,8 +26,7 @@ const CookieConsent = () => {
       <div className="container mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="text-sm">
           This website uses cookies or similar technologies to enhance your browsing experience and provide personalized recommendations. By continuing to use our website, you agree to our{' '}
-          <a href="/privacy-policy" className="text-primary hover:underline">Privacy Policy</a> and{' '}
-          <a href="/cookie-policy" className="text-primary hover:underline">Cookie Policy</a>.
+          <a href="/privacy-policy" className="text-primary hover:underline">Privacy &amp; Cookie Policy</a>.
         </div>
         <div className="flex-shrink-0">
           <Button 

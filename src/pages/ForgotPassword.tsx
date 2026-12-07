@@ -37,12 +37,13 @@ const ForgotPassword = () => {
         setIsSuccess(true);
         // In a real production app, this token would be sent via email
         // For demo purposes, we're storing it to show the reset path
-        const token = response.resetToken || response.data?.resetToken || "";
+        // Only present in dev when the server has no email provider and ALLOW_DEV_RESET_TOKEN=true
+        const token = (response as any).devResetToken || response.resetToken || response.data?.resetToken || "";
         setResetToken(token);
         
         toast({
           title: "Success",
-          description: "Password reset instructions have been sent to your email",
+          description: response.message || "If an account exists for that email, a reset link has been sent",
         });
       } else {
         toast({
@@ -123,26 +124,24 @@ const ForgotPassword = () => {
             <CardHeader>
               <CardTitle>Check Your Email</CardTitle>
               <CardDescription>
-                We've sent a password reset link to {email}
+                If an account exists for {email}, we've sent a password reset link.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-center text-muted-foreground">
                 Please check your inbox and follow the instructions to reset your password.
               </p>
-              {/* For demo only - in production this token should not be displayed */}
-              <div className="p-4 bg-muted rounded-md">
-                <p className="text-xs font-mono">For demo purposes, use this link to reset your password:</p>
-                <Link 
-                  to={`/reset-password/${resetToken}`}
-                  className="text-xs font-mono text-primary break-all"
-                >
-                  {window.location.origin}/reset-password/{resetToken}
-                </Link>
-                <p className="text-xs text-muted-foreground mt-1">
-                  (In a real application, this would be sent via email)
-                </p>
-              </div>
+              {resetToken && (
+                <div className="p-4 bg-muted rounded-md">
+                  <p className="text-xs font-mono">Development mode (no email provider configured) — use this link:</p>
+                  <Link
+                    to={`/reset-password/${resetToken}`}
+                    className="text-xs font-mono text-primary break-all"
+                  >
+                    {window.location.origin}/reset-password/{resetToken}
+                  </Link>
+                </div>
+              )}
             </CardContent>
             <CardFooter className="flex-col gap-4">
               <Link to="/login">

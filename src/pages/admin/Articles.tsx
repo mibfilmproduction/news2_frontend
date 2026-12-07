@@ -148,8 +148,8 @@ const Articles = () => {
         
         // Handle pagination information
         if (response.pagination) {
-          // Use pagination object from the response - get total count from response.count
-          setTotalArticles(response.count || 0);
+          // `count` is only the size of the current page; the real total lives in total / pagination.total
+          setTotalArticles(response.total ?? response.pagination.total ?? response.count ?? 0);
           setTotalPages(response.pagination.pages || 1);
         } else if (typeof response.total === 'number') {
           // Backend returns total count directly

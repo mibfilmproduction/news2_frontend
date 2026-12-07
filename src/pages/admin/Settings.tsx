@@ -71,6 +71,12 @@ const Settings = () => {
             ...response.data.seo,
           });
           setLoaded(true);
+        } else {
+          toast({
+            title: "Error",
+            description: response.message || "Failed to load settings from server",
+            variant: "destructive",
+          });
         }
       } catch (error) {
         console.error('Failed to load settings:', error);

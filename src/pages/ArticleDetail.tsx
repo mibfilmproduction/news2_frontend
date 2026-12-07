@@ -445,7 +445,7 @@ const ArticleDetail = () => {
       )}
       
       {/* Comments Section */}
-      {article && <CommentSection articleId={article._id} />}
+      {article && (article as any).allowComments !== false && <CommentSection articleId={article._id} />}
     </div>
   );
 };

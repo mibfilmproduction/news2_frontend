@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { getSafeRedirect } from "@/utils/authGuard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -22,6 +23,7 @@ const LoginForm = () => {
   const { toast } = useToast();
   const { login, isAuthenticated } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   
   // Check if server is available on component mount
   useEffect(() => {
@@ -100,9 +102,6 @@ const LoginForm = () => {
     if (!password) {
       setPasswordError("Password is required");
       hasErrors = true;
-    } else if (password.length < 6) {
-      setPasswordError("Password must be at least 6 characters");
-      hasErrors = true;
     }
     
     if (hasErrors) {
@@ -142,11 +141,15 @@ const LoginForm = () => {
             description: `Welcome back, ${userData.name || 'User'}!`,
           });
           
-          // Redirect based on user role
-          if (userData && (userData.role === 'admin' || userData.role === 'editor')) {
-            navigate(userData.role === 'admin' ? '/admin' : '/admin/articles');
+          // Return to where the user came from (if safe and permitted), else role default
+          const isStaff = userData && (userData.role === 'admin' || userData.role === 'editor');
+          const target = getSafeRedirect(location.search, location.state as any);
+          if (target && (!target.startsWith('/admin') || isStaff)) {
+            navigate(target, { replace: true });
+          } else if (isStaff) {
+            navigate(userData.role === 'admin' ? '/admin' : '/admin/articles', { replace: true });
           } else {
-            navigate('/');
+            navigate('/', { replace: true });
           }
         } catch (error) {
           console.error("Error handling successful login:", error);

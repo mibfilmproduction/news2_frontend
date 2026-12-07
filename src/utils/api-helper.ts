@@ -88,10 +88,11 @@ export const submitComment = async (articleId: string, content: string, parentId
     if (response.success && response.data) {
       return response.data;
     }
-    return null;
+    // Surface the server's reason (comments disabled, validation, auth...) to the caller
+    throw new Error(response.message || 'Failed to submit comment');
   } catch (error) {
     console.error(`Error submitting comment for article ${articleId}:`, error);
-    return null;
+    throw error instanceof Error ? error : new Error('Failed to submit comment');
   }
 };
 

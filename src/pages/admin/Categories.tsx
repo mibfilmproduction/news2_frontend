@@ -696,12 +696,21 @@ const Categories = () => {
             
             setLoading(true);
             try {
+              let created = 0;
+              const failures: string[] = [];
               for (const category of defaultCategories) {
-                await api.post('/categories', category);
+                const res = await api.post('/categories', category);
+                if (res.success) created++;
+                else failures.push(`${category.name}: ${res.message || 'failed'}`);
+              }
+              if (created === 0 && failures.length) {
+                throw new Error(failures[0]);
               }
               toast({
                 title: "Categories Seeded",
-                description: "Default categories have been added",
+                description: failures.length
+                  ? `${created} added, ${failures.length} skipped (already exist or invalid)`
+                  : "Default categories have been added",
               });
               // Refresh categories
               fetchCategories();
@@ -709,7 +718,7 @@ const Categories = () => {
               toast({
                 variant: "destructive",
                 title: "Error",
-                description: "Failed to seed categories",
+                description: error instanceof Error && error.message ? error.message : "Failed to seed categories",
               });
             } finally {
               setLoading(false);

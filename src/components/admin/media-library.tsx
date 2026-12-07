@@ -17,6 +17,7 @@ import { Search, Image as ImageIcon, Upload, Download, Trash2, Check, MoreHorizo
 import { cn } from "@/lib/utils";
 import { api } from "@/lib/api-client";
 import { getImageUrl } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
 
 interface MediaItem {
   _id: string;
@@ -46,6 +47,7 @@ export function MediaLibrary({ onSelect, multiple = false }: MediaLibraryProps) 
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [currentFolder, setCurrentFolder] = useState("");
   const [uploadProgress, setUploadProgress] = useState<Record<string, number>>({});
+  const { toast } = useToast();
 
   const fetchMedia = useCallback(async () => {
     setIsLoading(true);
@@ -57,13 +59,16 @@ export function MediaLibrary({ onSelect, multiple = false }: MediaLibraryProps) 
       const response = await api.get("/media", params);
       if (response.success && response.data) {
         setMedia(response.data);
+      } else {
+        toast({ variant: "destructive", title: "Could not load media", description: response.message || "Please try again." });
       }
     } catch (error) {
       console.error("Error fetching media:", error);
+      toast({ variant: "destructive", title: "Could not load media", description: "Network error. Please try again." });
     } finally {
       setIsLoading(false);
     }
-  }, [searchTerm, currentFolder]);
+  }, [searchTerm, currentFolder, toast]);
 
   useEffect(() => {
     fetchMedia();
@@ -83,9 +88,12 @@ export function MediaLibrary({ onSelect, multiple = false }: MediaLibraryProps) 
         const response = await api.upload("/media/upload", formData);
         if (response.success) {
           fetchMedia();
+        } else {
+          toast({ variant: "destructive", title: `Upload failed: ${file.name}`, description: response.message || "The server rejected this file." });
         }
       } catch (error) {
         console.error("Upload failed:", error);
+        toast({ variant: "destructive", title: `Upload failed: ${file.name}`, description: "Network error." });
       } finally {
         setUploadProgress(prev => {
           const next = { ...prev };
@@ -118,10 +126,16 @@ export function MediaLibrary({ onSelect, multiple = false }: MediaLibraryProps) 
   const handleDelete = async (id: string) => {
     if (!confirm("Delete this media file?")) return;
     try {
-      await api.delete(`/media/${id}`);
-      fetchMedia();
+      const response = await api.delete(`/media/${id}`);
+      if (response.success) {
+        setSelectedMedia(prev => { const next = new Set(prev); next.delete(id); return next; });
+        fetchMedia();
+      } else {
+        toast({ variant: "destructive", title: "Delete failed", description: response.message || "Could not delete this file." });
+      }
     } catch (error) {
       console.error("Delete failed:", error);
+      toast({ variant: "destructive", title: "Delete failed", description: "Network error." });
     }
   };
 

@@ -374,50 +374,18 @@ const ReelDetail = () => {
     
     try {
       setCommentLoading(true);
-      console.log('Submitting comment for reel ID:', reel._id);
-      
-      // Direct fetch call for better error handling
-      const apiUrl = `${import.meta.env.VITE_API_URL || 'http://localhost:5003/api'}/reels/${reel._id}/comments`;
-      const response = await fetch(apiUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ content: newComment })
-      });
-      
-      console.log('Comment submission status:', response.status);
-      
-      if (!response.ok) {
-        throw new Error(`Server returned error status: ${response.status}`);
+      // Authenticated API client (the endpoint requires a logged-in user)
+      const response = await api.post(`/reels/${reel._id}/comments`, { content: newComment.trim() });
+      if (!response.success) {
+        throw new Error(
+          response.status === 401
+            ? 'Please log in to comment.'
+            : response.message || 'Failed to post comment. Please try again.'
+        );
       }
-      
-      // Parse the response data safely
-      let responseData;
-      try {
-        responseData = await response.json();
-        console.log('Comment submission response:', responseData);
-      } catch (parseError) {
-        console.error('Error parsing comment response:', parseError);
-        throw new Error('Failed to parse server response for comment');
-      }
-      
-      // Extract the comment data
-      let commentData = null;
-      
-      // Case 1: Standard success format with data property
-      if (responseData.success && responseData.data) {
-        commentData = responseData.data;
-      }
-      // Case 2: Direct object response
-      else if (responseData._id && responseData.content) {
-        commentData = responseData;
-      }
-      // Case 3: Nested data formats
-      else if (responseData.comment) {
-        commentData = responseData.comment;
-      }
-      
+      const responseData: any = response;
+      const commentData = responseData.data || responseData.comment || null;
+
       if (commentData) {
         console.log('Successfully extracted comment data:', commentData);
         
@@ -425,7 +393,7 @@ const ReelDetail = () => {
         const processedComment = {
           _id: commentData._id,
           content: commentData.content,
-          author: commentData.author || { name: 'Anonymous' },
+          author: commentData.author || commentData.user || { name: 'Anonymous' },
           createdAt: commentData.createdAt || new Date().toISOString()
         };
         
@@ -766,10 +734,10 @@ const ReelDetail = () => {
                     <div key={comment._id} className="border-b pb-4">
                       <div className="flex items-center space-x-2 mb-2">
                         <Avatar className="h-8 w-8">
-                          <AvatarFallback>{getAuthorName(comment.author).charAt(0).toUpperCase()}</AvatarFallback>
+                          <AvatarFallback>{getAuthorName(comment.author ?? (comment as any).user).charAt(0).toUpperCase()}</AvatarFallback>
                         </Avatar>
                         <div>
-                          <p className="font-medium text-sm">{getAuthorName(comment.author)}</p>
+                          <p className="font-medium text-sm">{getAuthorName(comment.author ?? (comment as any).user)}</p>
                           <p className="text-xs text-gray-500">{formatTimeAgo(comment.createdAt)}</p>
                         </div>
                       </div>

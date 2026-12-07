@@ -462,44 +462,7 @@ const ShortPostDetail = () => {
           throw new Error(response.message || 'Failed to post comment');
         }
       } catch (clientError) {
-        console.warn('API client failed to post comment, falling back to direct fetch', clientError);
-        
-        // Direct API call as fallback
-        let baseUrl = import.meta.env.VITE_API_URL;
-        if (!baseUrl) {
-          baseUrl = 'http://localhost:5003/api';
-        }
-        
-        // Ensure baseUrl doesn't end with a slash
-        if (baseUrl.endsWith('/')) {
-          baseUrl = baseUrl.slice(0, -1);
-        }
-        
-        const apiUrl = `${baseUrl}/short-posts/${postId}/comments`;
-        console.log('Posting comment to URL:', apiUrl);
-        
-        const response = await fetch(apiUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ content: commentContent })
-        });
-        
-        if (!response.ok) {
-          throw new Error(`Failed to post comment. Server returned ${response.status}`);
-        }
-        
-        const data = await response.json();
-        
-        // Extract the new comment from different response formats
-        if (data.success && data.data) {
-          newCommentData = data.data;
-        } else if (data._id) {
-          newCommentData = data;
-        } else {
-          throw new Error('Could not extract comment data from response');
-        }
+        throw clientError instanceof Error ? clientError : new Error('Failed to post comment');
       }
       
       if (newCommentData) {
@@ -822,10 +785,10 @@ const ShortPostDetail = () => {
                     <div key={comment._id} className="border-b pb-4">
                       <div className="flex items-center space-x-2 mb-2">
                         <Avatar className="h-8 w-8">
-                          <AvatarFallback>{getAuthorName(comment.author).charAt(0).toUpperCase()}</AvatarFallback>
+                          <AvatarFallback>{getAuthorName(comment.author ?? (comment as any).user).charAt(0).toUpperCase()}</AvatarFallback>
                         </Avatar>
                         <div>
-                          <p className="font-medium text-sm">{getAuthorName(comment.author)}</p>
+                          <p className="font-medium text-sm">{getAuthorName(comment.author ?? (comment as any).user)}</p>
                           <p className="text-xs text-gray-500">{formatTimeAgo(comment.createdAt)}</p>
                         </div>
                       </div>

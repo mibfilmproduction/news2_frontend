@@ -154,8 +154,10 @@ const CommentSection: React.FC<CommentProps> = ({ articleId }) => {
       
       if (result) {
         toast({
-          title: "Comment Submitted Successfully",
-          description: "Your comment has been submitted and is awaiting moderation.",
+          title: result.status === 'approved' ? "Comment Posted" : "Comment Submitted Successfully",
+          description: result.status === 'approved'
+            ? "Your comment is now live."
+            : "Your comment has been submitted and is awaiting moderation.",
           variant: "default",
         });
         
@@ -187,10 +189,11 @@ const CommentSection: React.FC<CommentProps> = ({ articleId }) => {
         });
       } else {
         // Generic error handling
-        setError('An error occurred while submitting your comment.');
+        const reason = error instanceof Error && error.message ? error.message : '';
+        setError(reason || 'An error occurred while submitting your comment.');
         toast({
-          title: "Error",
-          description: "An unexpected error occurred. Please try again later.",
+          title: "Could not post comment",
+          description: reason || "An unexpected error occurred. Please try again later.",
           variant: "destructive",
         });
       }
