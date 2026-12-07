@@ -9,6 +9,7 @@ import MobileSideMenu from './MobileSideMenu';
 import { useLanguage } from './LanguageSwitcher';
 import { getCategories, CategoryType } from '@/services/categoryService';
 import { siteSettingApi, newsletterApi } from '@/lib/api-client';
+import { useAuth } from '@/hooks/useAuth';
 import {
   Facebook,
   Twitter,
@@ -69,6 +70,8 @@ const Layout = () => {
     'Delivering the latest breaking news and top stories across politics, entertainment, sports, business from India and around the world.'
   );
 
+  const [maintenance, setMaintenance] = useState(false);
+  const { isStaff } = useAuth();
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [nlState, setNlState] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [nlMessage, setNlMessage] = useState('');
@@ -82,6 +85,7 @@ const Layout = () => {
         if (!mounted || !res?.success || !res?.data) return;
         if (res.data.siteTitle) setSiteTitle(String(res.data.siteTitle));
         if (res.data.siteTagline) setSiteTagline(String(res.data.siteTagline));
+        setMaintenance(res.data.maintenanceMode === true || res.data.maintenanceMode === 'true');
       })
       .catch(() => {
         /* keep defaults when backend is unreachable */
@@ -128,6 +132,18 @@ const Layout = () => {
   };
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Admin "maintenance mode": visitors see a notice; staff keep full access to verify the site
+  if (maintenance && !isStaff) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 p-6 text-center">
+        <img src={logo} alt={siteTitle} className="h-14 mb-6" />
+        <h1 className="text-2xl font-bold mb-2">We'll be right back</h1>
+        <p className="text-gray-600 max-w-md">{siteTitle} is undergoing scheduled maintenance. Please check back shortly.</p>
+        <a href="/login" className="mt-6 text-sm text-primary hover:underline">Staff login</a>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">

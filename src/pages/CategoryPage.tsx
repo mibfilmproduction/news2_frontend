@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { api } from "@/lib/api-client";
+import { api, siteSettingApi } from "@/lib/api-client";
 import { getImageUrl, extractTextFromHTML } from "@/lib/utils";
 import { Pagination, PaginationContent, PaginationItem, PaginationLink } from "@/components/ui/pagination";
 import SEO from "@/components/SEO";
@@ -39,8 +39,16 @@ const CategoryPage = () => {
   const [error, setError] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-  const articlesPerPage = 9;
+  const [articlesPerPage, setArticlesPerPage] = useState(9);
   const { language } = useLanguage();
+
+  // Honor the admin "articles per page" setting (public settings endpoint)
+  useEffect(() => {
+    siteSettingApi.getPublicSettings().then((res) => {
+      const n = Number(res?.data?.articlesPerPage);
+      if (res?.success && Number.isInteger(n) && n >= 1 && n <= 100) setArticlesPerPage(n);
+    }).catch(() => {});
+  }, []);
 
   useEffect(() => {
     const fetchCategoryData = async () => {
@@ -102,7 +110,7 @@ const CategoryPage = () => {
     };
 
     fetchCategoryData();
-  }, [slug, currentPage]);
+  }, [slug, currentPage, articlesPerPage]);
 
   // Format the timestamp to a readable date
   const formatDate = (timestamp: string) => {
