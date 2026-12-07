@@ -206,8 +206,8 @@ const HomePage = () => {
             {relatedArticles.length > 0 ? (
               relatedArticles.map(article => (
                 <Card key={article._id} className="overflow-hidden flex-1">
-                  <div className="flex flex-row items-center h-full">
-                    <div className="w-1/3 h-full">
+                  <div className="flex flex-row items-stretch h-full">
+                    <div className="relative w-1/3 shrink-0 min-h-[44px] sm:min-h-[80px]">
                       <img
                         src={optimizeImageUrl(getImageUrl(article.image), 300)}
                         alt={article.title}
@@ -215,10 +215,10 @@ const HomePage = () => {
                         decoding="async"
                         width={300}
                         height={80}
-                        className="h-full min-h-[44px] sm:h-20 sm:min-h-0 w-full object-cover"
+                        className="absolute inset-0 h-full w-full object-cover"
                       />
                     </div>
-                    <CardContent className="p-1.5 sm:p-2.5 w-2/3">
+                    <CardContent className="p-1.5 sm:p-2.5 w-2/3 self-center">
                       <h4 className="font-medium text-[10px] sm:text-[13px] leading-snug mb-0.5 sm:mb-1 line-clamp-2">
                         <Link to={`/article/${article.slug}`} className="hover:text-primary transition-colors">
                           {article.title}
