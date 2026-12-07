@@ -202,7 +202,7 @@ const HomePage = () => {
           )}
 
           {/* Related Articles */}
-          <div className="flex flex-col gap-1 sm:gap-2 h-full sm:justify-between">
+          <div className="flex flex-col gap-1 sm:gap-3 h-full sm:justify-start">
             {relatedArticles.length > 0 ? (
               relatedArticles.map(article => (
                 <Card key={article._id} className="overflow-hidden flex-1 sm:flex-none sm:h-28">
